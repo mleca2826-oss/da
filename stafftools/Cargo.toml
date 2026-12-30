@@ -1,0 +1,16 @@
+[package]
+name = "stafftools"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Pinned to the server release. Change the tag if your server runs another version.
+pumpkin-plugin-api = { git = "https://github.com/Pumpkin-MC/Pumpkin.git", tag = "0.3.1+26.4.1-26.70" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
